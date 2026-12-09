@@ -213,4 +213,3 @@ Why the better methods are not used: cost, missing facilities, and no higher pri
 17. Ratopati. Farmers Face Double Loss Due to Poor Cold Storage and Road Obstructions.
 18. Republica. Low production in India causes tomato price hike.
 19. Annapurna Express. Nepal exports 670 tons of tomatoes to India.
-
