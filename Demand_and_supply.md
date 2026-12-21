@@ -22,6 +22,7 @@ The main causes are:
 
 Tests in Nepal show that:
 
+
 - Tomatoes picked at the "breaker stage" (just starting to turn from green to pink or red) are damaged less in transport and last longer: 19.25 days compared with 13 days for tomatoes picked at the yellow stage.
 - Over a 73 km trip, loss was 5.3% for mature-green tomatoes, 19.3% for pink tomatoes and 24% for fully red tomatoes.
 - Packing in shallow, ventilated, lined containers reduces damage. Ordinary unlined crates did not.
@@ -213,3 +214,5 @@ Why the better methods are not used: cost, missing facilities, and no higher pri
 17. Ratopati. Farmers Face Double Loss Due to Poor Cold Storage and Road Obstructions.
 18. Republica. Low production in India causes tomato price hike.
 19. Annapurna Express. Nepal exports 670 tons of tomatoes to India.
+
+hansh , darshan , subin Abhaya
