@@ -1,0 +1,21 @@
+data_status,farmer_id,village,selling_date,buyer,tomato_grade,quantity_sold_kg,farm_gate_price_npr_kg
+SYNTHETIC,TF01,Gajuri,2026-11-09,wholesaler,Big (Nepali),537.0,30
+SYNTHETIC,TF02,Dhunibesi,2026-11-06,wholesaler,Big (Nepali),117.0,40
+SYNTHETIC,TF03,Dhunibesi,2026-11-08,cooperative,Big (Nepali),404.0,35
+SYNTHETIC,TF04,Benighat,2026-11-05,wholesaler,Big (Nepali),156.0,40
+SYNTHETIC,TF05,Dhunibesi,2026-11-07,wholesaler,Big (Nepali),536.0,32
+SYNTHETIC,TF06,Dhunibesi,2026-11-02,wholesaler,Big (Nepali),586.0,40
+SYNTHETIC,TF07,Gajuri,2026-11-04,collector,Big (Nepali),271.0,35
+SYNTHETIC,TF08,Dhunibesi,2026-11-07,collector,Big (Nepali),219.0,32
+SYNTHETIC,TF09,Dhunibesi,2026-11-01,collector,Big (Nepali),554.0,42
+SYNTHETIC,TF10,Dhunibesi,2026-11-05,collector,Big (Nepali),593.0,38
+SYNTHETIC,TF11,Gajuri,2026-11-05,wholesaler,Big (Nepali),490.0,45
+SYNTHETIC,TF12,Nilkantha,2026-11-05,wholesaler,Big (Nepali),260.0,40
+SYNTHETIC,TF13,Nilkantha,2026-11-04,wholesaler,Big (Nepali),189.0,40
+SYNTHETIC,TF14,Benighat,2026-11-10,wholesaler,Big (Nepali),460.0,40
+SYNTHETIC,TF15,Dhunibesi,2026-11-06,collector,Big (Nepali),472.0,30
+SYNTHETIC,TF16,Nilkantha,2026-11-10,wholesaler,Big (Nepali),129.0,45
+SYNTHETIC,TF17,Nilkantha,2026-11-10,cooperative,Big (Nepali),368.0,40
+SYNTHETIC,TF18,Benighat,2026-11-05,wholesaler,Big (Nepali),323.0,35
+SYNTHETIC,TF19,Dhunibesi,2026-11-05,collector,Big (Nepali),343.0,35
+SYNTHETIC,TF20,Benighat,2026-11-04,collector,Big (Nepali),372.0,40
