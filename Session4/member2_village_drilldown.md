@@ -1,156 +1,78 @@
-# Member 2 Report — Village Drill-Down
+# Member 2 — Village Drill-Down Report
 
-**Question 2:** Is it load size, or the village?  
-**Dataset:** `demand_supply_data.csv` ($n = 20$ farmers; synthetic practice data)  
-**Scope:** Assignment 2.1–2.4, Finish (Q2), and Finish (Limitations) + Recommendation 3
+**Research Question (Q2):** Is it load size, or the village?  
+**Source File:** `demand_supply_data.csv` ($n = 20$ farmers; synthetic practice data)  
+**Covered Deliverables:** Assignment 2.1–2.4, Finish (Q2), Finish (Limitations) + Recommendation 3
 
 ---
 
 ## Assignment 2.1 — Village Grouping and Average Cost per kg
 
-- **Excel steps:** Sort `demand_supply_data.csv` via `Data > Sort > village` (A to Z) so **Benighat** occupies rows 2–11 and **Dhunibesi** occupies rows 12–21; compute group means with `=AVERAGEIF(B2:B21, "Benighat", E2:E21)` and `=AVERAGEIF(B2:B21, "Dhunibesi", E2:E21)`.
-- **Python code:** `data.groupby("village")["transport_cost_per_kg"].agg(["count", "mean"])`
+**Reproducible Steps:**
+- **Excel:** Sort `demand_supply_data.csv` by `village` (`Data > Sort > village`, A to Z) so **Benighat** sits in rows `2–11` and **Dhunibesi** sits in rows `12–21`; then compute means with `=AVERAGEIF(B2:B21, "Benighat", E2:E21)` and `=AVERAGEIF(B2:B21, "Dhunibesi", E2:E21)`.
+- **Python:** `data.groupby("village")["transport_cost_per_kg"].agg(["count", "mean", "min", "max"])`
 
-| Village | Farmers ($n$) | Average Cost per kg (NPR) | Comparison |
-| :--- | :---: | :---: | :--- |
-| **Benighat** | 10 | **NPR 5.30** (`5.299`) | **+NPR 2.00/kg (+61% higher than Dhunibesi)** |
-| **Dhunibesi** | 10 | **NPR 3.30** (`3.299`) | Baseline lower-cost village |
-| **All farmers** | **20** | **NPR 4.30** (`4.299`) | Overall unweighted mean |
+| Village | Excel Row Range (Sorted A–Z) | Farmers ($n$) | Cost Range (NPR/kg) | Average Cost per kg (NPR) | Gap vs. Dhunibesi |
+| :--- | :---: | :---: | :---: | :---: | :--- |
+| **Benighat** | Rows 2–11 (`TF01, TF02, TF04, TF06, TF12, TF13, TF14, TF15, TF19, TF20`) | **10** | 3.75 – 6.39 | **NPR 5.30** (`5.299`) | **+NPR 2.00/kg (~61% higher)** |
+| **Dhunibesi** | Rows 12–21 (`TF03, TF05, TF07, TF08, TF09, TF10, TF11, TF16, TF17, TF18`) | **10** | 2.66 – 4.26 | **NPR 3.30** (`3.299`) | Baseline |
+| **All farmers** | Rows 2–21 | **20** | 2.66 – 6.39 | **NPR 4.30** (`4.299`) | Overall unweighted mean |
 
-**Interpretation:** Transport cost per kg differs sharply by village: Benighat farmers pay **NPR 5.30/kg** on average compared with **NPR 3.30/kg** in Dhunibesi—about **61% higher** (`+60.6%`) per kg.
+**Interpretation:** Grouping by village exposes a sharp baseline divide: farmers in **Benighat** pay an average of **NPR 5.30/kg**, whereas farmers in **Dhunibesi** pay **NPR 3.30/kg**. That NPR 2.00/kg difference means Benighat's average unit transport cost is **60.6% (~61%) higher** than Dhunibesi's, with almost no overlap between the two villages' cost ranges.
 
 ---
 
 ## Assignment 2.2 — Grouped Scatter Plot by Village
 
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 400" width="680" height="400" style="background:#ffffff; border:1px solid #d1d5db; border-radius:6px; font-family:Arial, Helvetica, sans-serif;">
-  <!-- Title -->
-  <text x="340" y="22" text-anchor="middle" font-size="13" font-weight="bold" fill="#1f2937">Figure 3. The same 20 farmers, coloured by village</text>
+![Assignment 2.2 Load Size vs Transport Cost per kg by Village](charts/assignment_2_2_village_load_vs_cost.png)
 
-  <!-- Legend -->
-  <circle cx="240" cy="40" r="5" fill="#dc2626"/>
-  <text x="250" y="44" font-size="11" fill="#374151">Benighat (n = 10, r = −0.90)</text>
-  <circle cx="425" cy="40" r="5" fill="#4b5563"/>
-  <text x="435" y="44" font-size="11" fill="#374151">Dhunibesi (n = 10, r = −0.79)</text>
-
-  <!-- Horizontal Gridlines (0 to 8) -->
-  <g stroke="#e5e7eb" stroke-width="1">
-    <line x1="70" y1="340" x2="650" y2="340"/>
-    <line x1="70" y1="268.8" x2="650" y2="268.8"/>
-    <line x1="70" y1="197.5" x2="650" y2="197.5"/>
-    <line x1="70" y1="126.2" x2="650" y2="126.2"/>
-    <line x1="70" y1="55" x2="650" y2="55"/>
-  </g>
-
-  <!-- Axes -->
-  <line x1="70" y1="340" x2="650" y2="340" stroke="#6b7280" stroke-width="1.2"/>
-  <line x1="70" y1="55" x2="70" y2="340" stroke="#6b7280" stroke-width="1.2"/>
-
-  <!-- Y-Axis Labels -->
-  <g font-size="11" fill="#4b5563" text-anchor="end">
-    <text x="62" y="344">0</text>
-    <text x="62" y="272.8">2</text>
-    <text x="62" y="201.5">4</text>
-    <text x="62" y="130.2">6</text>
-    <text x="62" y="59">8</text>
-  </g>
-
-  <!-- X-Axis Labels (0 to 800) -->
-  <g font-size="11" fill="#4b5563" text-anchor="middle">
-    <text x="70" y="358">0</text>
-    <text x="142.5" y="358">100</text>
-    <text x="215" y="358">200</text>
-    <text x="287.5" y="358">300</text>
-    <text x="360" y="358">400</text>
-    <text x="432.5" y="358">500</text>
-    <text x="505" y="358">600</text>
-    <text x="577.5" y="358">700</text>
-    <text x="650" y="358">800</text>
-  </g>
-
-  <!-- Axis Titles -->
-  <text x="360" y="384" text-anchor="middle" font-size="12" font-weight="bold" fill="#1f2937">Transported (kg)</text>
-  <text x="22" y="198" text-anchor="middle" font-size="12" font-weight="bold" fill="#1f2937" transform="rotate(-90 22 198)">Cost per kg (NPR)</text>
-
-  <!-- Village Linear Trendlines -->
-  <line x1="208.5" y1="115.2" x2="563.0" y2="194.3" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="6,4"/>
-  <line x1="159.9" y1="204.2" x2="600.7" y2="239.4" stroke="#4b5563" stroke-width="1.6" stroke-dasharray="6,4"/>
-
-  <!-- Benighat Farmers (10, red) -->
-  <g fill="#dc2626" stroke="#ffffff" stroke-width="0.9">
-    <circle cx="276.6" cy="112.4" r="5.5"/> <!-- TF01 (285, 6.39) -->
-    <circle cx="208.5" cy="137.3" r="5.5"/> <!-- TF02 (191, 5.69) -->
-    <circle cx="477.4" cy="151.5" r="5.5"/> <!-- TF04 (562, 5.29) -->
-    <circle cx="563.0" cy="206.4" r="5.5"/> <!-- TF06 (680, 3.75) -->
-    <circle cx="347.7" cy="145.8" r="5.5"/> <!-- TF12 (383, 5.45) -->
-    <circle cx="247.6" cy="126.2" r="5.5"/> <!-- TF13 (245, 6.00) -->
-    <circle cx="490.5" cy="183.2" r="5.5"/> <!-- TF14 (580, 4.40) -->
-    <circle cx="241.8" cy="126.6" r="5.5"/> <!-- TF15 (237, 5.99) -->
-    <circle cx="319.4" cy="126.6" r="5.5"/> <!-- TF19 (344, 5.99) -->
-    <circle cx="526.8" cy="196.1" r="5.5"/> <!-- TF20 (630, 4.04) -->
-  </g>
-
-  <!-- Dhunibesi Farmers (10, dark grey) -->
-  <g fill="#4b5563" stroke="#ffffff" stroke-width="0.9">
-    <circle cx="182.4" cy="188.2" r="5.5"/> <!-- TF03 (155, 4.26) -->
-    <circle cx="358.6" cy="222.1" r="5.5"/> <!-- TF05 (398, 3.31) -->
-    <circle cx="499.9" cy="228.8" r="5.5"/> <!-- TF07 (593, 3.12) -->
-    <circle cx="474.6" cy="231.3" r="5.5"/> <!-- TF08 (558, 3.05) -->
-    <circle cx="527.5" cy="232.1" r="5.5"/> <!-- TF09 (631, 3.03) -->
-    <circle cx="296.2" cy="225.6" r="5.5"/> <!-- TF10 (312, 3.21) -->
-    <circle cx="159.9" cy="216.4" r="5.5"/> <!-- TF11 (124, 3.47) -->
-    <circle cx="600.7" cy="245.2" r="5.5"/> <!-- TF16 (732, 2.66) -->
-    <circle cx="332.4" cy="218.5" r="5.5"/> <!-- TF17 (362, 3.41) -->
-    <circle cx="453.5" cy="216.4" r="5.5"/> <!-- TF18 (529, 3.47) -->
-  </g>
-</svg>
-
-**Interpretation:** Colouring the 20 farmers by village immediately splits the plot into two clear downward-sloping lines, with **Benighat** sitting consistently above **Dhunibesi** across load sizes.
+**Interpretation of the Plot:** Coloring the 20 observations by village immediately explains the two horizontal layers observed in Member 1's overall scatter plot: every point in the upper layer belongs to **Benighat**, and every point in the lower layer belongs to **Dhunibesi**. Both villages exhibit a clean, tight downward slope of their own, showing that cost per kg drops steadily as load size rises within each location—just starting from a much higher cost tier in Benighat.
 
 ---
 
 ## Assignment 2.3 — Within-Village Correlation Analysis
 
-- **Excel formulas (after sorting `village` A–Z):**
-  - Benighat (rows 2–11): `=CORREL(D2:D11, E2:E11)`
-  - Dhunibesi (rows 12–21): `=CORREL(D12:D21, E12:E21)`
-- **Python code:** `pearsonr(group["transported_kg"], group["transport_cost_per_kg"])` inside `data.groupby("village")`
+**Reproducible Commands (after sorting `village` A–Z):**
+- **Excel:** Benighat `=CORREL(D2:D11, E2:E11)` | Dhunibesi `=CORREL(D12:D21, E12:E21)`
+- **Python:** `for village, group in data.groupby("village"): r, p = pearsonr(group["transported_kg"], group["transport_cost_per_kg"])`
 
-| Village | Farmers ($n$) | Pearson's $r$ (Load and Cost) | Average Cost per kg (NPR) |
-| :--- | :---: | :---: | :---: |
-| **Benighat** | 10 | **−0.90** (`−0.8994`, $p = 0.0004$) | NPR 5.30 |
-| **Dhunibesi** | 10 | **−0.79** (`−0.7898`, $p = 0.0066$) | NPR 3.30 |
-| **All farmers** | **20** | **−0.50** (`−0.5000`, $p = 0.0248$) | **NPR 4.30** |
+| Village | Farmers ($n$) | Pearson's $r$ (Exact) | Reported $r$ | $p$-value | $r^2$ (Variance Associated) | Average Cost per kg |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Benighat** | **10** | `−0.8994` | **−0.90** | `0.0004` | `0.81` (81%) | NPR 5.30 |
+| **Dhunibesi** | **10** | `−0.7898` | **−0.79** | `0.0066` | `0.62` (62%) | NPR 3.30 |
+| **All farmers (pooled)** | **20** | `−0.5000` | **−0.50** | `0.0248` | `0.25` (25%) | NPR 4.30 |
 
-**Interpretation:** Inside each village separately, the negative association between load size and transport cost per kg is strong (**Benighat:** $r = -0.90$, $n = 10$; **Dhunibesi:** $r = -0.79$, $n = 10$).
+**Interpretation:** Separating the two villages reveals strong, statistically significant negative linear associations inside both locations—**Benighat** reaches $r = -0.90$ ($n = 10$, $r^2 = 0.81$) and **Dhunibesi** reaches $r = -0.79$ ($n = 10$, $r^2 = 0.62$).
 
 ---
 
-## Assignment 2.4 — Overall $r$ vs. Within-Village $r$ Comparison
+## Assignment 2.4 — Comparison of Overall $r$ vs. Within-Village $r$
 
-Running `=CORREL(D2:D21, E2:E21)` across all 20 farmers still gives $r = -0.50$, which is noticeably weaker than both within-village correlations (**Benighat:** $r = -0.90$; **Dhunibesi:** $r = -0.79$). Mixing the two villages—which sit at very different baseline cost levels (NPR 5.30/kg in Benighat vs. NPR 3.30/kg in Dhunibesi)—spread the points vertically and blurred the much tighter downward pattern that holds inside each village. Drilling down by village therefore reveals a stronger load-size relationship that the combined figure had partially hidden.
+Running `=CORREL(D2:D21, E2:E21)` across all 20 farmers yields an overall correlation of **$r = -0.50$**, which is substantially weaker than the correlations computed inside each village (**Benighat:** $r = -0.90$; **Dhunibesi:** $r = -0.79$). Because Benighat and Dhunibesi sit at very different baseline cost levels (NPR 5.30/kg vs. NPR 3.30/kg) while spanning similar load ranges, pooling them together stretches the scatter vertically around a single trendline and blurs the much tighter downward relationship present within each village. Drilling down by village removes that between-village offset and uncovers how closely load size tracks transport cost per kg among farmers from the same community.
 
 ---
 
 ## Finish (Q2) — Q2 Interpretation
 
-**Q2 Interpretation:** Both village and load size matter in `demand_supply_data.csv`: village **is associated with** the baseline transport cost level (Benighat averages NPR 5.30/kg vs. NPR 3.30/kg in Dhunibesi, ~61% higher), while larger load size **is strongly associated with** lower cost per kg inside each village ($r = -0.90$ in Benighat and $r = -0.79$ in Dhunibesi, $n = 10$ each). However, the cause of the village cost gap remains unknown because factors such as distance, road conditions, vehicle type, route, trip sharing, and bargaining have not been tested, and each village has only 10 observations.
+**Q2 Interpretation:** In `demand_supply_data.csv`, both village and load size matter: village location **is associated with** the baseline cost level (Benighat averages NPR 5.30/kg versus NPR 3.30/kg in Dhunibesi, roughly 61% higher), while larger load size **is strongly associated with** lower transport cost per kg inside each village ($r = -0.90$ in Benighat and $r = -0.79$ in Dhunibesi, $n = 10$ per village). Even so, the underlying cause of the village cost gap remains unknown because candidate factors—such as distance, road conditions, vehicle type, route, trip sharing, and bargaining—were not recorded or tested, and small village subsamples ($n = 10$) warrant cautious interpretation.
 
 ---
 
 ## Finish (Limitations) + Recommendation 3 — Standalone Limitations Note and Missing Columns
 
-### Limitations Note
-- **Synthetic practice data:** All correlation, village drill-down, and file-comparison results come from synthetic practice data (`demand_supply_data.csv`), not verified market facts.
-- **Small sample size:** The dataset includes only $n = 20$ farmers overall and $n = 10$ farmers per village, so both overall and village-level findings should be read with care.
-- **Unanalyzed crops:** The diagnostic analysis covers tomato loads only (30.13% post-harvest loss); other crops in the post-harvest loss review—cabbage (12.20%), cauliflower (10.92%), and bean (6.98%)—were not analyzed.
-- **Price-share comparison caution:** The published farmer share of **44.6%** is a share of the *consumer* price, whereas the **66%** figure is a share of the same-day *wholesale* price; the two figures measure different market levels and must not be compared directly.
-- **Unresolved quantity mismatch:** The report records **7,379 kg sold** against **8,531 kg transported**, leaving an unresolved **1,152 kg** mismatch across the selling-price and transport files.
-- **Non-causal methods:** Correlation and drill-down show associations, not cause and effect; the reasons behind village cost differences remain untested.
+### Limitations Note (Based Directly on the Report)
+- **Synthetic practice data:** All correlation, village drill-down, and file-comparison numbers come from synthetic practice data rather than verified field or market measurements.
+- **Small sample size:** Only $n = 20$ farmers are included overall and just $n = 10$ per village, so subgroup patterns could shift with a larger real-world sample.
+- **Unanalyzed crops:** While the earlier review documented post-harvest losses across four crops, this diagnostic analysis examines only **tomato** (30.13% loss); **cabbage** (12.20%), **cauliflower** (10.92%), and **bean** (6.98%) were not investigated further.
+- **Non-comparable price-share benchmarks:** The cited published farmer share of **44.6%** measures the farmer's share of the *consumer* price, whereas the **66%** review figure measures the farmer's share of the same-day *wholesale* price; because they use different denominators, they must not be compared directly.
+- **Unresolved quantity mismatch:** Across the selling-price and transport files summarized in the report, recorded sales total **7,379 kg** against **8,531 kg** transported—leaving an unresolved **1,152 kg** discrepancy that prevents reliable merging until verified.
+- **Non-causal methods:** Correlation and group drill-down identify statistical associations and group-level differences, not causal mechanisms.
 
 ### Recommendation 3 — Missing Columns to Collect Next
-To enable accurate load matching across files and test why village transport costs differ, future data collection should record:
-- `load_id`
-- `date`
-- `distance`
-- `vehicle_type`
+
+| Missing Column | Why It Must Be Collected |
+| :--- | :--- |
+| **`load_id`** | Links each transported shipment directly to its corresponding sales record so files can be matched unambiguously. |
+| **`date`** | Confirms whether transported and sold quantities belong to the same day/trip and separates seasonal price or rate shifts. |
+| **`distance`** | Tests how much of the ~61% Benighat–Dhunibesi unit cost gap is associated with route length to market. |
+| **`vehicle_type`** | Tests whether differences in truck vs. smaller vehicle use account for unit cost differences across villages and loads. |
