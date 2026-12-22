@@ -1,27 +1,26 @@
-# Consistency Audit Report — Question 3: Do Transported and Sold Quantities Match?
+# Member 3 Report — Consistency Audit
 
+**Question 3:** Do transported and sold quantities match?  
 **Dataset:** `demand_supply_data.csv` ($n = 20$ farmers; synthetic practice data)  
-**Scope:** Assignment 3 (3.1–3.5), Recommendation 2, Recommendation 4, and Finish (Q3)
+**Scope:** Assignment 3.1–3.5, Recommendation 4, and Finish (Q3) + Recommendation 2
 
 ---
 
 ## Assignment 3.1 — Scatter Plot: `transported_kg` vs. `sold_kg`
-
-The scatter plot below plots `transported_kg` on the X-axis against `sold_kg` on the Y-axis with a dashed `sold = transported` diagonal line. Points above the dashed line represent farmers whose recorded `sold_kg` exceeds `transported_kg` and are highlighted in red (**Sold more**), matching Figure 4.
 
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 400" width="680" height="400" style="background:#ffffff; border:1px solid #d1d5db; border-radius:6px; font-family:Arial, Helvetica, sans-serif;">
   <!-- Title -->
   <text x="340" y="22" text-anchor="middle" font-size="13" font-weight="bold" fill="#1f2937">Figure 4. Transported and sold quantities (dashed line: sold = transported)</text>
 
   <!-- Legend -->
-  <circle cx="215" cy="40" r="5" fill="#dc2626"/>
-  <text x="225" y="44" font-size="11" fill="#374151">Sold more (n = 8)</text>
-  <circle cx="345" cy="40" r="5" fill="#4b5563"/>
-  <text x="355" y="44" font-size="11" fill="#374151">Sold less (n = 12)</text>
-  <line x1="470" y1="40" x2="496" y2="40" stroke="#6b7280" stroke-width="1.5" stroke-dasharray="5,4"/>
-  <text x="502" y="44" font-size="11" fill="#374151">sold = transported</text>
+  <circle cx="205" cy="40" r="5" fill="#dc2626"/>
+  <text x="215" y="44" font-size="11" fill="#374151">Sold more (n = 8)</text>
+  <circle cx="335" cy="40" r="5" fill="#4b5563"/>
+  <text x="345" y="44" font-size="11" fill="#374151">Sold less (n = 12)</text>
+  <line x1="460" y1="40" x2="486" y2="40" stroke="#6b7280" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <text x="492" y="44" font-size="11" fill="#374151">sold = transported</text>
 
-  <!-- Horizontal Gridlines & Y-Axis Ticks (0 to 600) -->
+  <!-- Horizontal Gridlines (0 to 600) -->
   <g stroke="#e5e7eb" stroke-width="1">
     <line x1="70" y1="340" x2="650" y2="340"/>
     <line x1="70" y1="292.5" x2="650" y2="292.5"/>
@@ -64,27 +63,27 @@ The scatter plot below plots `transported_kg` on the X-axis against `sold_kg` on
   <text x="360" y="384" text-anchor="middle" font-size="12" font-weight="bold" fill="#1f2937">Transported (kg)</text>
   <text x="22" y="198" text-anchor="middle" font-size="12" font-weight="bold" fill="#1f2937" transform="rotate(-90 22 198)">Sold (kg)</text>
 
-  <!-- Dashed Diagonal Line: sold = transported (0,0) to (600,600) -->
+  <!-- Dashed Diagonal Line: sold = transported -->
   <line x1="70" y1="340" x2="505" y2="55" stroke="#6b7280" stroke-width="1.5" stroke-dasharray="6,4"/>
 
   <!-- Points Below Diagonal Line: Sold less (12 farmers) -->
-  <g fill="#4b5563">
-    <circle cx="276.6" cy="233.1" r="5"/> <!-- TF01 (285, 225) -->
-    <circle cx="477.4" cy="187.1" r="5"/> <!-- TF04 (562, 322) -->
-    <circle cx="358.6" cy="181.3" r="5"/> <!-- TF05 (398, 334) -->
-    <circle cx="563.0" cy="121.0" r="5"/> <!-- TF06 (680, 461) -->
-    <circle cx="499.9" cy="150.9" r="5"/> <!-- TF07 (593, 398) -->
-    <circle cx="474.6" cy="198.9" r="5"/> <!-- TF08 (558, 297) -->
-    <circle cx="527.5" cy="183.7" r="5"/> <!-- TF09 (631, 329) -->
-    <circle cx="490.5" cy="236.9" r="5"/> <!-- TF14 (580, 217) -->
-    <circle cx="600.7" cy="125.3" r="5"/> <!-- TF16 (732, 452) -->
-    <circle cx="453.5" cy="234.6" r="5"/> <!-- TF18 (529, 222) -->
-    <circle cx="319.4" cy="188.0" r="5"/> <!-- TF19 (344, 320) -->
-    <circle cx="526.8" cy="170.9" r="5"/> <!-- TF20 (630, 356) -->
+  <g fill="#4b5563" stroke="#ffffff" stroke-width="0.9">
+    <circle cx="276.6" cy="233.1" r="5.5"/> <!-- TF01 (285, 225) -->
+    <circle cx="477.4" cy="187.1" r="5.5"/> <!-- TF04 (562, 322) -->
+    <circle cx="358.6" cy="181.3" r="5.5"/> <!-- TF05 (398, 334) -->
+    <circle cx="563.0" cy="121.0" r="5.5"/> <!-- TF06 (680, 461) -->
+    <circle cx="499.9" cy="150.9" r="5.5"/> <!-- TF07 (593, 398) -->
+    <circle cx="474.6" cy="198.9" r="5.5"/> <!-- TF08 (558, 297) -->
+    <circle cx="527.5" cy="183.7" r="5.5"/> <!-- TF09 (631, 329) -->
+    <circle cx="490.5" cy="236.9" r="5.5"/> <!-- TF14 (580, 217) -->
+    <circle cx="600.7" cy="125.3" r="5.5"/> <!-- TF16 (732, 452) -->
+    <circle cx="453.5" cy="234.6" r="5.5"/> <!-- TF18 (529, 222) -->
+    <circle cx="319.4" cy="188.0" r="5.5"/> <!-- TF19 (344, 320) -->
+    <circle cx="526.8" cy="170.9" r="5.5"/> <!-- TF20 (630, 356) -->
   </g>
 
   <!-- Points Above Diagonal Line: Sold more (8 farmers, highlighted) -->
-  <g fill="#dc2626" stroke="#ffffff" stroke-width="0.8">
+  <g fill="#dc2626" stroke="#ffffff" stroke-width="0.9">
     <circle cx="208.5" cy="112.0" r="5.5"/> <!-- TF02 (191, 480) -->
     <circle cx="182.4" cy="81.6" r="5.5"/>  <!-- TF03 (155, 544) -->
     <circle cx="296.2" cy="160.0" r="5.5"/> <!-- TF10 (312, 379) -->
@@ -108,28 +107,28 @@ The scatter plot below plots `transported_kg` on the X-axis against `sold_kg` on
   </g>
 </svg>
 
-**Observation:** If `transported_kg` and `sold_kg` described the same loads, the points would lie close to the dashed `sold = transported` line. Instead, the points are widely scattered, and **8 of the 20 farmers** sit above the diagonal line (`sold_kg > transported_kg`).
+**Interpretation:** If `transported_kg` and `sold_kg` described the same loads, the points would sit close to the dashed `sold = transported` diagonal line. Instead, the points are scattered away from the diagonal, and **8 of the 20 farmers** sit above the line (`sold_kg > transported_kg`).
 
 ---
 
-## Assignment 3.2 — Correlation Between `transported_kg` and `sold_kg`
+## Assignment 3.2 — Correlation Analysis (`transported_kg` vs. `sold_kg`)
 
 - **Excel formula:** `=CORREL(D2:D21, F2:F21)`
 - **Python function:** `pearsonr(data["transported_kg"], data["sold_kg"])`
 
-| Metric | Value | Result |
+| Metric | Value | Interpretation |
 | :--- | :---: | :--- |
 | Pearson's $r$ | **−0.32** (`−0.3200`) | Weak negative linear association |
 | $p$-value | **0.17** (`0.1690`) | **Not significant** ($p \ge 0.05$) |
 | Sample size ($n$) | **20** | All 20 farmers (`TF01`–`TF20`) |
 
-**Result:** `transported_kg` and `sold_kg` show a weak negative, statistically non-significant association ($r = -0.32$, $p = 0.17$, $n = 20$), rather than the strong positive correlation close to $+1$ expected if both columns described the same loads.
+**Interpretation:** `transported_kg` and `sold_kg` are not positively associated ($r = -0.32$, $p = 0.17$, $n = 20$), which fails the match check (expected $r$ close to $+1$ if both files described the same loads).
 
 ---
 
-## Assignment 3.3 — Farmers With `sold_kg > transported_kg`
+## Assignment 3.3 — Over-Sold Rows (`sold_kg > transported_kg`)
 
-Filtering `demand_supply_data.csv` for all rows where `sold_kg > transported_kg` identifies **8 farmers** with a combined positive difference of **+1,437 kg**:
+Filtering `demand_supply_data.csv` where `sold_kg > transported_kg` identifies **8 farmers** (`+1,437 kg` combined excess):
 
 | Farmer ID | Village | Buyer Type | `transported_kg` | `sold_kg` | `sold_kg − transported_kg` (kg) |
 | :--- | :--- | :--- | :---: | :---: | :---: |
@@ -142,6 +141,8 @@ Filtering `demand_supply_data.csv` for all rows where `sold_kg > transported_kg`
 | **TF15** | Benighat | Wholesaler | 237 | 381 | **+144** |
 | **TF17** | Dhunibesi | Collector | 362 | 399 | **+37** |
 | **Total (8 farmers)** | — | — | **2,009** | **3,446** | **+1,437** |
+
+**Interpretation:** Eight farmers show higher recorded sales than transported weight (ranging from `+21 kg` on `TF12` to `+389 kg` on `TF03`), which cannot happen if both figures describe the same single load.
 
 ---
 
@@ -157,28 +158,24 @@ Filtering `demand_supply_data.csv` for all rows where `sold_kg > transported_kg`
 | **Cooperative** | 4 | 1,480 | 1,526 | **+46** | +3.11% |
 | **Total** | **20** | **8,531** | **7,379** | **−1,152** | **−13.50%** |
 
-**Observation:** Collector (`+70 kg`, `+3.50%`) and Cooperative (`+46 kg`, `+3.11%`) totals nearly agree within 4%, whereas Wholesalers show **1,268 kg less sold than transported** (`−25.10%`), accounting for the bulk of the overall gap. Wholesaler records should be checked first.
+**Interpretation:** Collector (`+70 kg`, `+3.50%`) and Cooperative (`+46 kg`, `+3.11%`) totals nearly agree within 4%, whereas **Wholesalers** show **1,268 kg less sold than transported** (`−25.10%`), indicating that Wholesaler records should be verified first.
 
 ---
 
 ## Assignment 3.5 + Recommendation 4 — Unresolved Mismatches Log (`Data_Quality.md`)
 
-> **Integrity Rule:** All unresolved mismatches below are documented without editing or deleting any values in `demand_supply_data.csv`.
+> **Integrity Rule:** Every unresolved mismatch is logged below without editing or deleting any values in `demand_supply_data.csv`.
 
 | Issue Category | Scope / Affected Records | Recorded Values & Mismatch | Status |
 | :--- | :--- | :--- | :--- |
 | **Total quantity gap** | All 20 farmers (`TF01`–`TF20`) | `8,531 kg` transported vs. `7,379 kg` sold (**−1,152 kg** total gap) | Unresolved — CSV unchanged |
 | **Wholesaler quantity gap** | Wholesaler group ($n = 11$) | `5,051 kg` transported vs. `3,783 kg` sold (**−1,268 kg** Wholesaler gap) | Unresolved — check first |
-| **Minor buyer-group gaps** | Collector ($n = 5$); Cooperative ($n = 4$) | Collector: `2,000` vs. `2,070 kg` (**+70 kg**); Cooperative: `1,480` vs. `1,526 kg` (**+46 kg**) | Unresolved — CSV unchanged |
-| **Over-sold farmer rows (`sold_kg > transported_kg`)** | 8 farmers: `TF02`, `TF03`, `TF10`, `TF11`, `TF12`, `TF13`, `TF15`, `TF17` | `TF02` (+289 kg), `TF03` (+389 kg), `TF10` (+67 kg), `TF11` (+366 kg), `TF12` (+21 kg), `TF13` (+124 kg), `TF15` (+144 kg), `TF17` (+37 kg) | Unresolved — CSV unchanged |
-| **Missing dates and load IDs** | All 20 rows in `demand_supply_data.csv` | No date column and no load ID column (nor trip or buyer ID linkage) are present in the table | Unresolved — data missing |
+| **Collector & Cooperative gaps** | Collector ($n = 5$); Cooperative ($n = 4$) | Collector: `2,000` vs. `2,070 kg` (**+70 kg**); Cooperative: `1,480` vs. `1,526 kg` (**+46 kg**) | Unresolved — CSV unchanged |
+| **Over-sold rows (`sold_kg > transported_kg`)** | 8 farmers: `TF02`, `TF03`, `TF10`, `TF11`, `TF12`, `TF13`, `TF15`, `TF17` | `TF02` (+289 kg), `TF03` (+389 kg), `TF10` (+67 kg), `TF11` (+366 kg), `TF12` (+21 kg), `TF13` (+124 kg), `TF15` (+144 kg), `TF17` (+37 kg) | Unresolved — CSV unchanged |
+| **Missing dates and load IDs** | All 20 rows in `demand_supply_data.csv` | No date column and no load ID column (nor trip or buyer ID linkage) exist to confirm whether both quantities refer to the same shipment | Unresolved — data missing |
 
 ---
 
-## Finish (Q3) + Recommendation 2 — Interpretation and File-Merge Rule
+## Finish (Q3) + Recommendation 2 — Q3 Interpretation and File-Merge Rule
 
-**Q3 Interpretation:** Across the 20 farmers in `demand_supply_data.csv`, `transported_kg` is not positively associated with `sold_kg` ($r = -0.32$, $p = 0.17$, $n = 20$): eight farmers record more kilograms sold than transported (`TF02`, `TF03`, `TF10`, `TF11`, `TF12`, `TF13`, `TF15`, `TF17`), and total sales fall short of total transported volume by 1,152 kg, concentrated in the Wholesaler group (−1,268 kg across $n = 11$). Because this weak, non-significant association does not establish why the quantities differ—they may reflect different trips, dates, or recording scopes rather than a single matched shipment—the two files must **not** be combined yet; before merging, verify dates, units, trips, and buyer IDs, starting with Wholesalers.
-
-**Limitations Note (What Is Still Unknown / Missing):**
-- Dates, load IDs, trip counts, and buyer IDs are missing from `demand_supply_data.csv`, so it is unknown whether the selling-price file and the transport file cover the same trips, dates, or scope.
-- Because the dataset is small ($n = 20$) and consists of synthetic practice data, these findings cannot confirm real-world causes of quantity discrepancies.
+**Q3 Interpretation:** In `demand_supply_data.csv`, `transported_kg` **is not positively associated with** `sold_kg` ($r = -0.32$, $p = 0.17$, $n = 20$): eight farmers record more kilograms sold than transported, and total sold volume falls short of total transported volume by 1,152 kg, driven by the −1,268 kg Wholesaler gap ($n = 11$). Because this weak, non-significant association does not prove the cause of the mismatch—the two records may cover different trips, dates, or scopes—**do not combine the two files yet**; verify dates, units, trips, and buyer IDs first, starting with Wholesalers.
